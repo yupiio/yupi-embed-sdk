@@ -13,7 +13,7 @@ No dependencies. No build step. No tracking. ~2 KB.
 
 ```html
 <div data-yupi-game="football-bros" data-ratio="16:9"></div>
-<script src="https://cdn.jsdelivr.net/gh/USERNAME/yupi-embed-sdk/yupi-embed.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/yupiio/yupi-embed-sdk/yupi-embed.js"></script>
 ```
 
 Every `[data-yupi-game]` element on the page is mounted automatically.
