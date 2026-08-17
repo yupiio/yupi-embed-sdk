@@ -1,0 +1,10 @@
+{
+  "name": "yupi-embed",
+  "version": "1.0.0",
+  "description": "Embed playable browser games from yupi.io with one line of HTML.",
+  "main": "yupi-embed.js",
+  "files": ["yupi-embed.js", "README.md", "LICENSE"],
+  "keywords": ["games", "embed", "iframe", "html5", "browser-games", "yupi"],
+  "homepage": "https://yupi.io",
+  "license": "MIT"
+}

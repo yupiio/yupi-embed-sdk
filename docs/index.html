@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>yupi-embed — put a playable game in your page</title>
+<meta name="description" content="A 2 KB library for embedding free HTML5 browser games from yupi.io. No dependencies, no build step.">
+<style>
+:root{--bg:#0e1016;--bg2:#161a24;--bd:#252b3a;--fg:#e6e9f2;--mut:#8b93a8;--acc:#6c5ce7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:3rem 1.25rem 5rem}
+h1{font-size:2.1rem;margin:0 0 .4rem;letter-spacing:-.02em}
+.sub{color:var(--mut);font-size:1.05rem;margin:0 0 2.5rem}
+h2{font-size:1.15rem;margin:2.5rem 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--bd)}
+pre{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:1rem;overflow-x:auto;font-size:13.5px;line-height:1.6}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+p code,li code{background:var(--bg2);border:1px solid var(--bd);border-radius:4px;padding:.1em .35em;font-size:.9em}
+a{color:#9b8cff}
+table{width:100%;border-collapse:collapse;margin:1rem 0}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--bd);font-size:14.5px}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.demo{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:1rem;margin:1.25rem 0}
+.slot{border-radius:8px;overflow:hidden;background:#000}
+footer{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--bd);color:var(--mut);font-size:14px}
+.tag{display:inline-block;background:var(--bg2);border:1px solid var(--bd);border-radius:999px;padding:.15rem .6rem;font-size:12px;color:var(--mut);margin-right:.4rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>yupi-embed</h1>
+  <p class="sub">Put a playable browser game in your page with one line of HTML.
+     No dependencies, no build step, about 2&nbsp;KB.</p>
+  <p><span class="tag">MIT</span><span class="tag">vanilla JS</span><span class="tag">22,000+ games</span></p>
+
+  <h2>Live demo</h2>
+  <p>The frame below is the library doing its job — the markup is exactly what is shown underneath.</p>
+  <div class="demo">
+    <div class="slot" data-yupi-game="football-bros" data-ratio="16:9"></div>
+  </div>
+<pre><code>&lt;div data-yupi-game="football-bros" data-ratio="16:9"&gt;&lt;/div&gt;
+&lt;script src="yupi-embed.js"&gt;&lt;/script&gt;</code></pre>
+
+  <h2>How it works</h2>
+  <p>Games are served from <code>https://yupi.io/embed/&lt;slug&gt;</code>, which sends
+     <code>Content-Security-Policy: frame-ancestors *</code> so the page can legally be framed
+     from any origin. This library builds the iframe with sensible defaults: it keeps the
+     aspect ratio as the container resizes, sets <code>loading="lazy"</code> so nothing
+     downloads until the frame is scrolled into view, and passes the
+     <code>allow</code> flags the games need for sound and fullscreen.</p>
+
+  <h2>Options</h2>
+  <table>
+    <tr><th>Option</th><th>Default</th><th>Effect</th></tr>
+    <tr><td><code>ratio</code></td><td><code>16:9</code></td><td>Aspect ratio held while the container resizes</td></tr>
+    <tr><td><code>title</code></td><td>auto</td><td>iframe <code>title</code>, read by screen readers</td></tr>
+    <tr><td><code>lazy</code></td><td><code>true</code></td><td>Defer loading until the frame is in view</td></tr>
+  </table>
+<pre><code>YupiEmbed.mount('#slot', 'soccer-random', { ratio: '16:9' });</code></pre>
+
+  <h2>Finding a slug</h2>
+  <p>The slug is the last segment of a game's URL on
+     <a href="https://yupi.io" rel="noopener">yupi.io</a>:</p>
+<pre><code>https://yupi.io/game/football-bros   ->  football-bros
+https://yupi.io/game/tank-trouble    ->  tank-trouble
+https://yupi.io/game/soccer-random   ->  soccer-random</code></pre>
+  <p>An unknown slug renders a small "game unavailable" notice instead of a blank
+     frame, so a typo does not leave a hole in your layout.</p>
+
+  <h2>Without the library</h2>
+  <p>Nothing here is mandatory. A plain iframe works:</p>
+<pre><code>&lt;iframe src="https://yupi.io/embed/football-bros"
+        width="960" height="540" style="border:0"
+        allow="autoplay; fullscreen; gamepad" allowfullscreen&gt;&lt;/iframe&gt;</code></pre>
+
+  <footer>
+    Games are third-party HTML5 titles distributed for embedding and may show their own ads
+    inside the frame. <code>/embed/</code> is <code>noindex</code> and disallowed in
+    robots.txt, so embedding creates no duplicate content for either site.<br><br>
+    Source and games: <a href="https://yupi.io" rel="noopener">yupi.io</a> · MIT licensed
+  </footer>
+</div>
+<script src="yupi-embed.js"></script>
+</body>
+</html>
